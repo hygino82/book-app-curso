@@ -54,6 +54,11 @@ class HomeFragment : Fragment() {
                 bundle.putInt(BOOK_ID, id)
                 findNavController().navigate(R.id.navigation_details, bundle)
             }
+
+            override fun onFavoriteClick(id: Int) {
+                viewModel.favorite(id)
+                viewModel.getAllBooks()
+            }
         })
     }
 
