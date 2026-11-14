@@ -38,6 +38,11 @@ class FavoriteFragment : Fragment() {
         return binding.root
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.getFavoriteBooks()
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
@@ -60,12 +65,17 @@ class FavoriteFragment : Fragment() {
 
     private fun setObservers() {
         viewModel.books.observe(viewLifecycleOwner) {
-            adapter.updateBooks(it)
-        }
-    }
+            if (it.isEmpty()) {
+                binding.recyclerviewBooksFavorite.visibility = View.GONE
+                binding.textviewNoBooks.visibility = View.VISIBLE
+                binding.imageViewNoBooks.visibility = View.VISIBLE
 
-    override fun onResume() {
-        super.onResume()
-        viewModel.getFavoriteBooks()
+            } else {
+                binding.recyclerviewBooksFavorite.visibility = View.VISIBLE
+                binding.textviewNoBooks.visibility = View.GONE
+                binding.imageViewNoBooks.visibility = View.GONE
+                adapter.updateBooks(it)
+            }
+        }
     }
 }
