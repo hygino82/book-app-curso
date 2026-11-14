@@ -2,7 +2,20 @@ package br.dev.hygino.repository
 
 import br.dev.hygino.entity.BookEntity
 
-class BookRepository {
+
+class BookRepository private constructor() {
+    companion object {
+        private lateinit var instance: BookRepository
+        // Implementação do singleton
+        fun getInstance(): BookRepository {
+            synchronized(this){
+            if (!::instance.isInitialized) {
+                instance = BookRepository()
+            }}
+            return instance
+        }
+    }
+
     private val books = mutableListOf<BookEntity>()
 
     init {

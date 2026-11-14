@@ -42,12 +42,17 @@ class HomeFragment : Fragment() {
         return binding.root
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.getAllBooks()
+    }
+
     private fun attachListener() {
         adapter.attachListener(object : BookListener {
             override fun onClick(id: Int) {
                 val bundle = Bundle()
                 bundle.putInt(BOOK_ID, id)
-                findNavController().navigate(R.id.navigation_details,bundle)
+                findNavController().navigate(R.id.navigation_details, bundle)
             }
         })
     }
