@@ -35,7 +35,7 @@ class HomeFragment : Fragment() {
 
         attachListener()
 
-        viewModel.getAllBooks()
+        //viewModel.getAllBooks()
 
         setObservers()
 
