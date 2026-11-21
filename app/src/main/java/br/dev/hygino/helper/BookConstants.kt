@@ -1,4 +1,4 @@
-package br.dev.hygino
+package br.dev.hygino.helper
 
 class BookConstants private constructor() {
     object KEY {

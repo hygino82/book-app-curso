@@ -1,17 +1,22 @@
 package br.dev.hygino.repository
 
+import android.content.Context
 import br.dev.hygino.entity.BookEntity
 
 
-class BookRepository private constructor() {
+class BookRepository private constructor(context: Context) {
+    private var database = BookDatabaseHelper(context)
+
     companion object {
         private lateinit var instance: BookRepository
+
         // Implementação do singleton
-        fun getInstance(): BookRepository {
-            synchronized(this){
-            if (!::instance.isInitialized) {
-                instance = BookRepository()
-            }}
+        fun getInstance(context: Context): BookRepository {
+            synchronized(this) {
+                if (!::instance.isInitialized) {
+                    instance = BookRepository(context)
+                }
+            }
             return instance
         }
     }
