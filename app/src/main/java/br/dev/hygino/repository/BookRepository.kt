@@ -1,5 +1,6 @@
 package br.dev.hygino.repository
 
+import android.content.ContentValues
 import android.content.Context
 import br.dev.hygino.entity.BookEntity
 import br.dev.hygino.helper.DatabaseConstants
@@ -21,8 +22,6 @@ class BookRepository private constructor(context: Context) {
             return instance
         }
     }
-
-    private val books = mutableListOf<BookEntity>()
 
     /*init {
       database.readableDatabase
@@ -149,17 +148,36 @@ class BookRepository private constructor(context: Context) {
      * Alterna entre true e false o atributo 'favorite'
      * */
     fun toggleFavoriteStatus(id: Int) {
-        val book = books.find { it.id == id }
-        if (book != null) {
-            // Alterna entre true e false
-            book.favorite = !book.favorite
+        val book = getBookById(id)
+        val newFavoriteStatus = if (book?.favorite == true) 0 else 1
+
+        val db = database.writableDatabase
+
+        val values = ContentValues().apply {
+            put(DatabaseConstants.BOOK.COLUMNS.FAVORITE, newFavoriteStatus)
         }
+
+        db.update(
+            DatabaseConstants.BOOK.TABLE_NAME, values,
+            "${DatabaseConstants.BOOK.COLUMNS.ID} = ?",
+            arrayOf(id.toString())
+        )
+
+        db.close()
     }
 
     /**
      * Remove um livro pelo ID.
      */
     fun deleteBook(id: Int): Boolean {
-        return books.removeIf { it.id == id }
+        val db = database.writableDatabase
+
+        val rowsDeleted = db.delete(
+            DatabaseConstants.BOOK.TABLE_NAME,
+            "${DatabaseConstants.BOOK.COLUMNS.ID} = ?",
+            arrayOf(id.toString())
+        )
+
+        return rowsDeleted > 0
     }
 }
