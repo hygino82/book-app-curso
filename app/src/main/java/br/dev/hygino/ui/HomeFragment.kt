@@ -8,9 +8,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import br.dev.hygino.BookConstants.KEY.BOOK_ID
 import br.dev.hygino.R
 import br.dev.hygino.databinding.FragmentHomeBinding
+import br.dev.hygino.helper.BookConstants
 import br.dev.hygino.ui.adapter.BookAdapter
 import br.dev.hygino.ui.listener.BookListener
 import br.dev.hygino.ui.viewmodel.HomeViewModel
@@ -51,7 +51,7 @@ class HomeFragment : Fragment() {
         adapter.attachListener(object : BookListener {
             override fun onClick(id: Int) {
                 val bundle = Bundle()
-                bundle.putInt(BOOK_ID, id)
+                bundle.putInt(BookConstants.KEY.BOOK_ID, id)
                 findNavController().navigate(R.id.navigation_details, bundle)
             }
 

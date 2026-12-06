@@ -1,6 +1,5 @@
 package br.dev.hygino.ui
 
-import android.content.DialogInterface
 import androidx.fragment.app.viewModels
 import android.os.Bundle
 import androidx.fragment.app.Fragment
@@ -9,10 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import br.dev.hygino.BookConstants.KEY.BOOK_ID
 import br.dev.hygino.R
 import br.dev.hygino.ui.viewmodel.DetailsViewModel
 import br.dev.hygino.databinding.FragmentDetailsBinding
+import br.dev.hygino.helper.BookConstants.KEY.BOOK_ID
 
 class DetailsFragment : Fragment() {
     private var _binding: FragmentDetailsBinding? = null

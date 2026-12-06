@@ -8,9 +8,9 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
-import br.dev.hygino.BookConstants.KEY.BOOK_ID
 import br.dev.hygino.R
 import br.dev.hygino.databinding.FragmentFavoriteBinding
+import br.dev.hygino.helper.BookConstants.KEY.BOOK_ID
 import br.dev.hygino.ui.adapter.BookAdapter
 import br.dev.hygino.ui.listener.BookListener
 import br.dev.hygino.ui.viewmodel.FavoriteViewModel
