@@ -1,5 +1,5 @@
 package br.dev.hygino.repository
-
+/*
 import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
@@ -73,5 +73,8 @@ class BookDatabaseHelper(context: Context) :
             BookEntity(20, "Os Miseráveis", "Victor Hugo", false, "Romance")
         )
     }
+
+}*/
+class  BookDatabaseHelper{
 
 }
