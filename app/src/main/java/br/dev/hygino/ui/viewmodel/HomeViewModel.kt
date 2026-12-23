@@ -9,13 +9,21 @@ import br.dev.hygino.entity.BookEntity
 import br.dev.hygino.repository.BookRepository
 
 class HomeViewModel(application: Application) : AndroidViewModel(application) {
-    private val _books = MutableLiveData<List<BookEntity>>()
-    val books: LiveData<List<BookEntity>> = _books
+    private val repository: BookRepository =
+        BookRepository.getInstance(application.applicationContext)
+    private val _bookList = MutableLiveData<List<BookEntity>>()
 
-    private val repository: BookRepository = BookRepository.getInstance(application.applicationContext)
+    val books: LiveData<List<BookEntity>> = _bookList
+
+
+    init {
+        if (repository.getAllBooks().isEmpty()) {
+            repository.loadInitialData()
+        }
+    }
 
     fun getAllBooks() {
-        _books.value = repository.getAllBooks()
+        _bookList.value = repository.getAllBooks()
     }
 
     fun favorite(id: Int) {
