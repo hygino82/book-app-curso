@@ -43,14 +43,14 @@ class BookRepository private constructor(context: Context) {
     /**
      * Busca um livro pelo ID.
      */
-    fun getBookById(id: Int): BookEntity {
+    suspend fun getBookById(id: Int): BookEntity {
         return database.getBookById(id)
     }
 
     /**
      * Alterna entre true e false o atributo 'favorite'
      * */
-    fun toggleFavoriteStatus(id: Int) {
+    suspend fun toggleFavoriteStatus(id: Int) {
         val book = getBookById(id)
         book.favorite = !book.favorite
         database.update(book)
@@ -59,7 +59,7 @@ class BookRepository private constructor(context: Context) {
     /**
      * Remove um livro pelo ID.
      */
-    fun deleteBook(id: Int): Boolean {
+    suspend fun deleteBook(id: Int): Boolean {
         return database.delete(getBookById(id)) > 0
     }
 }
