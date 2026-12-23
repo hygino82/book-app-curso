@@ -38,11 +38,6 @@ class FavoriteFragment : Fragment() {
         return binding.root
     }
 
-    override fun onResume() {
-        super.onResume()
-        viewModel.getFavoriteBooks()
-    }
-
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
@@ -58,13 +53,12 @@ class FavoriteFragment : Fragment() {
 
             override fun onFavoriteClick(id: Int) {
                 viewModel.favorite(id)
-                viewModel.getFavoriteBooks()
             }
         })
     }
 
     private fun setObservers() {
-        viewModel.books.observe(viewLifecycleOwner) {
+        viewModel.bookList.observe(viewLifecycleOwner) {
             if (it.isEmpty()) {
                 binding.recyclerviewBooksFavorite.visibility = View.GONE
                 binding.textviewNoBooks.visibility = View.VISIBLE

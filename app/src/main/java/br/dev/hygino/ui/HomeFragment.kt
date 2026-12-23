@@ -35,16 +35,9 @@ class HomeFragment : Fragment() {
 
         attachListener()
 
-        //viewModel.getAllBooks()
-
         setObservers()
 
         return binding.root
-    }
-
-    override fun onResume() {
-        super.onResume()
-        viewModel.getAllBooks()
     }
 
     private fun attachListener() {
@@ -57,13 +50,12 @@ class HomeFragment : Fragment() {
 
             override fun onFavoriteClick(id: Int) {
                 viewModel.favorite(id)
-                viewModel.getAllBooks()
             }
         })
     }
 
     private fun setObservers() {
-        viewModel.books.observe(viewLifecycleOwner) {
+        viewModel.bookList.observe(viewLifecycleOwner) {
             adapter.updateBooks(it)
         }
     }

@@ -2,6 +2,7 @@ package br.dev.hygino.repository
 
 import android.content.Context
 import br.dev.hygino.entity.BookEntity
+import kotlinx.coroutines.flow.Flow
 
 class BookRepository private constructor(context: Context) {
     private var database = BookDatabase.getDatabase(context).bookDAO()
@@ -20,10 +21,6 @@ class BookRepository private constructor(context: Context) {
         }
     }
 
-    fun loadInitialData() {
-
-    }
-
     /*init {
       database.readableDatabase
     }*/
@@ -32,14 +29,14 @@ class BookRepository private constructor(context: Context) {
     /**
      * Retorna todos os livros armazenados.
      */
-    fun getAllBooks(): List<BookEntity> {
+    fun getAllBooks(): Flow<List<BookEntity>> {
         return database.getAllBooks()
     }
 
     /**
      * Retorna todos os livros marcados como favoritos.
      */
-    fun getFavoriteBooks(): List<BookEntity> {
+    fun getFavoriteBooks(): Flow<List<BookEntity>> {
         return database.getFavoriteBooks()
     }
 
